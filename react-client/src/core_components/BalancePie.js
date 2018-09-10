@@ -33,10 +33,12 @@ class BalancePie extends React.Component {
         }
       }
     })
-    seriesData.push({
-      name: 'Other',
-      value: otherUSD.toFixed(8)
-    })
+    if (otherUSD !==0) {
+      seriesData.push({
+        name: 'Other',
+        value: otherUSD.toFixed(8)
+      })
+    }
     selected['Other'] = true
     legendData.push('Other')
     var optionData = {
@@ -80,6 +82,7 @@ class BalancePie extends React.Component {
         option={option}
         style={{width: '100%', height: '100%', position: 'absolute'}}
         className='react_for_echarts'
+        theme={'light'}
       />
     )
   }
