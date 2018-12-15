@@ -1,7 +1,7 @@
 version: '3.1'
 
 services:
-  kupi-terminal-mongo:
+  kupi-mongo:
     image: mongo:3
     env_file:
      - ./private/mongo.env
@@ -12,7 +12,7 @@ services:
       - 127.0.0.1:27017:27017
     # command: mongod --smallfiles --logpath=/dev/null # --quiet
 
-  kupi-terminal-client:
+  kupi-react:
     build: ./react-client
     ports:
       - 127.0.0.1:8050:8050
@@ -21,17 +21,29 @@ services:
       - /react-client/node_modules
     command: yarn start
 
-  kupi-terminal-server:
+  # vue:
+  #   # build: ./vue-client
+  #   image: node:8-alpine
+  #   ports:
+  #     - 127.0.0.1:8080:8080
+  #   volumes:
+  #     - ./vue-client:/vue-client
+  #     # - /vue-client/node_modules
+  #   working_dir: /vue-client
+  #   command: sh -c 'yarn && yarn start' # yarn start
+
+  kupi-server:
     build: ./server
     volumes:
       - ./:/app
       - /app/server/node_modules
       - /app/react-client/node_modules
+      - /app/vue-client/node_modules
     links:
-        - kupi-terminal-mongo
+        - kupi-mongo
     depends_on:
-        - kupi-terminal-mongo
-        - kupi-terminal-client
+        - kupi-mongo
+        - kupi-react
     ports:
       - 127.0.0.1:8051:8051
     command: yarn docker
