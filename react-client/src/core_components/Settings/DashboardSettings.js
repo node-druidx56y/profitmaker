@@ -10,6 +10,7 @@ import IconButton from '@material-ui/core/IconButton'
 import InputAdornment from '@material-ui/core/InputAdornment'
 import ImageIcon from '@material-ui/icons/Image'
 import CloseIcon from '@material-ui/icons/Close'
+import RemoveFromQueueIcon from '@material-ui/icons/RemoveFromQueue'
 
 import SettingsStore from 'stores/SettingsStore'
 import DashboardsStore from 'stores/DashboardsStore'
@@ -59,7 +60,7 @@ class Settings extends React.Component {
               }}
             />
             <Button className="mb-16" fullWidth variant="contained" color="secondary" onClick={this.removeDashboard.bind(this, DashboardsStore.dashboardActiveId)}>
-              Remove dashboard
+              <RemoveFromQueueIcon className="mr-8"/> Remove dashboard
             </Button>
           </form>
         </div>
